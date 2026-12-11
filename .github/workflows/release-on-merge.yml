@@ -116,7 +116,7 @@ jobs:
         with:
           ref: ${{ needs.check-release.outputs.sha }}
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - uses: pnpm/action-setup@v6.1.1
@@ -152,7 +152,7 @@ jobs:
       id-token: write
     steps:
       # Trusted publishing needs npm 11.5.1 or later, bundled since Node 24.5
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
 
