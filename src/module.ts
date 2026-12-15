@@ -19,6 +19,9 @@ export type {
   BeforeTrackContext,
   NuxtUTMHooks,
   AttributionSnapshot,
+  TrackedRoute,
+  TrackedQuery,
+  TrackedQueryValue,
 } from './runtime/types'
 export type { UseNuxtUTMReturn } from './runtime/composables'
 

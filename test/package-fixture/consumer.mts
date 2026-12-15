@@ -7,6 +7,7 @@ import type {
   UTMParams,
   UseNuxtUTMReturn,
   AttributionSnapshot,
+  TrackedRoute,
 } from 'nuxt-utm'
 
 export const options: ModuleOptions = {
@@ -52,6 +53,25 @@ export function attributionFields({ firstTouch, lastTouch }: AttributionSnapshot
 }
 export function skip(context: BeforeTrackContext): void {
   context.skip = true
+}
+// The consumer has no vue-router installed, as in a Nuxt 5 app without pages, so route types
+// must come from the package itself rather than collapse to any.
+export function skipAdmin(context: BeforeTrackContext): void {
+  if (context.route.path.startsWith('/admin')) context.skip = true
+  // @ts-expect-error Route paths must keep their string type without vue-router installed.
+  const fullPath: number = context.route.fullPath
+  // @ts-expect-error Query values must keep their type without vue-router installed.
+  const source: number = context.query.utm_source
+  void fullPath
+  void source
+}
+export const trackedRoute: TrackedRoute = {
+  path: '/',
+  fullPath: '/?utm_source=google',
+  hash: '',
+  query: { utm_source: 'google', tag: ['a', null] },
+  params: {},
+  meta: {},
 }
 
 // @ts-expect-error Campaign values must retain their string type in the published package.
