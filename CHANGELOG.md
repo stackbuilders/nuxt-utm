@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.5.1
+
+[compare changes](https://github.com/stackbuilders/nuxt-utm/compare/v0.5.0...v0.5.1)
+
+### 🩹 Fixes
+
+- **deps:** Update vulnerable transitive dev dependencies ([#287](https://github.com/stackbuilders/nuxt-utm/pull/287))
+- **deps:** Override tar and css-what to patched majors ([#288](https://github.com/stackbuilders/nuxt-utm/pull/288))
+
+### 🏡 Chore
+
+- **deps-dev:** Bump nuxt from 4.6.3 to 4.6.4 ([#270](https://github.com/stackbuilders/nuxt-utm/pull/270))
+- **deps-dev:** Bump @nuxt/schema from 4.6.3 to 4.6.4 ([#274](https://github.com/stackbuilders/nuxt-utm/pull/274))
+- **deps-dev:** Bump vue from 3.5.44 to 3.5.45 ([#273](https://github.com/stackbuilders/nuxt-utm/pull/273))
+- **deps-dev:** Bump eslint from 10.13.0 to 10.14.0 ([#275](https://github.com/stackbuilders/nuxt-utm/pull/275))
+- **deps-dev:** Bump prettier from 3.9.10 to 3.10.1 ([#280](https://github.com/stackbuilders/nuxt-utm/pull/280))
+- **deps-dev:** Bump vue-router from 5.4.0 to 5.5.0 ([#279](https://github.com/stackbuilders/nuxt-utm/pull/279))
+- **deps-dev:** Bump @nuxt/module-builder from 1.0.3 to 1.0.4 ([#278](https://github.com/stackbuilders/nuxt-utm/pull/278))
+- **deps-dev:** Bump the vitest group across 1 directory with 2 updates ([#277](https://github.com/stackbuilders/nuxt-utm/pull/277))
+- **deps-dev:** Bump the playwright group across 1 directory with 2 updates ([#276](https://github.com/stackbuilders/nuxt-utm/pull/276))
+- **deps-dev:** Bump the playwright group across 1 directory with 2 updates ([#281](https://github.com/stackbuilders/nuxt-utm/pull/281))
+- **deps-dev:** Bump vue-router from 5.5.0 to 5.5.3 ([#283](https://github.com/stackbuilders/nuxt-utm/pull/283))
+- **deps-dev:** Bump @types/node from 26.6.6 to 26.6.11 ([#285](https://github.com/stackbuilders/nuxt-utm/pull/285))
+- **deps-dev:** Bump the vitest group across 1 directory with 2 updates ([#282](https://github.com/stackbuilders/nuxt-utm/pull/282))
+- **deps-dev:** Bump eslint-config-prettier from 10.1.8 to 10.1.9 ([#284](https://github.com/stackbuilders/nuxt-utm/pull/284))
+
+### ❤️ Contributors
+
+- Sadjow Leão <sadjow@gmail.com>
+
 ## v0.5.0
 
 [compare changes](https://github.com/stackbuilders/nuxt-utm/compare/v0.4.0...v0.5.0)

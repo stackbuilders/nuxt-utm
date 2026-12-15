@@ -1,6 +1,6 @@
 {
   "name": "nuxt-utm",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Capture UTM parameters and ad click IDs to attribute leads to campaigns",
   "keywords": [
     "nuxt",
