@@ -3,11 +3,10 @@ import { createHooks } from 'hookable'
 import type { NuxtApp, RuntimeNuxtHooks } from '#app'
 import { computed, isReadonly, reactive, shallowRef, unref } from 'vue'
 import type { App, MaybeRef, Ref } from 'vue'
-import type { RouteLocationNormalized } from 'vue-router'
-import type { DataObject, AttributionSnapshot, ModuleOptions } from 'nuxt-utm'
+import type { DataObject, AttributionSnapshot, ModuleOptions, TrackedRoute } from 'nuxt-utm'
 import plugin from '../src/runtime/plugin'
 
-type RouteSnapshot = Pick<RouteLocationNormalized, 'path' | 'fullPath' | 'query'>
+type RouteSnapshot = Pick<TrackedRoute, 'path' | 'fullPath' | 'query'>
 
 const config = vi.hoisted(() => ({ public: { utm: {} as ModuleOptions } }))
 const router = vi.hoisted(() => ({

@@ -1,5 +1,10 @@
-import type { BeforeTrackContext, DataObject, ModuleOptions, NuxtUTMHooks } from './types'
-import type { RouteLocationNormalized } from 'vue-router'
+import type {
+  BeforeTrackContext,
+  DataObject,
+  ModuleOptions,
+  NuxtUTMHooks,
+  TrackedRoute,
+} from './types'
 // Lets the emitted declaration name Nuxt's plugin type, which #imports does not export
 import type {} from 'nuxt/app'
 import { computed, ref, readonly, shallowRef, unref } from 'vue'
@@ -29,7 +34,7 @@ const LOCAL_STORAGE_KEY = 'nuxt-utm-data'
 const SESSION_ID_KEY = 'nuxt-utm-session-id'
 const TRACKING_ENABLED_KEY = 'nuxt-utm-tracking-enabled'
 
-type HeldRoute = { route: RouteLocationNormalized; timestamp: string }
+type HeldRoute = { route: TrackedRoute; timestamp: string }
 
 export default defineNuxtPlugin((nuxtApp) => {
   const options = useRuntimeConfig().public.utm as Required<
@@ -117,7 +122,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // During hydration the live route can still be a prerendered path or a redirect target,
   // while the campaign link pointed at the route this plugin saw during setup
-  function visitedRoute(): RouteLocationNormalized {
+  function visitedRoute(): TrackedRoute {
     // Without pages, Nuxt before 3.9.1 exposes the route itself as currentRoute instead of a ref
     const route = unref(router.currentRoute)
     return nuxtApp.isHydrating && route.fullPath !== landingRoute.fullPath ? landingRoute : route
@@ -126,7 +131,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Consent often arrives after the visitor has left the landing page, so its campaign waits in
   // memory until tracking is enabled. Without pages, Nuxt updates the route object in place on
   // navigation, so the held route is a copy
-  function holdLanding(route: RouteLocationNormalized) {
+  function holdLanding(route: TrackedRoute) {
     untrackedLanding = {
       route: { ...route, query: { ...route.query } },
       timestamp: new Date().toISOString(),

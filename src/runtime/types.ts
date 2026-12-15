@@ -1,10 +1,25 @@
-import type { RouteLocationNormalized, LocationQuery } from 'vue-router'
 import type {
   AdClickParameter,
   GoogleClickParameter,
   ParameterValues,
   UTMParameter,
 } from './parameters'
+
+// Declared here rather than imported from vue-router, which Nuxt 5 apps without pages don't
+// install. vue-router's routes and queries are assignable to these shapes
+export type TrackedQueryValue = string | null
+
+export type TrackedQuery = Record<string, TrackedQueryValue | TrackedQueryValue[]>
+
+export interface TrackedRoute {
+  path: string
+  fullPath: string
+  hash: string
+  query: TrackedQuery
+  params: Record<string, string | string[]>
+  name?: string | symbol | null
+  meta: Record<PropertyKey, unknown>
+}
 
 export interface UTMParams extends ParameterValues<UTMParameter> {}
 
@@ -36,8 +51,8 @@ export interface DataObject {
 }
 
 export interface BeforeTrackContext {
-  route: RouteLocationNormalized
-  query: LocationQuery
+  route: TrackedRoute
+  query: TrackedQuery
   skip: boolean
 }
 

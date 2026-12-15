@@ -1,7 +1,6 @@
 import { ref } from 'vue'
 import { describe, expect, it } from 'vitest'
-import type { LocationQuery } from 'vue-router'
-import type { DataObject, GCLIDParams } from '../src/runtime/types'
+import type { DataObject, GCLIDParams, TrackedQuery } from '../src/runtime/types'
 import { createStorage } from '../src/runtime/storage'
 import {
   getClickParams,
@@ -100,7 +99,7 @@ describe('urlHasGCLID', () => {
 
 interface GCLIDCase {
   name: string
-  query: LocationQuery
+  query: TrackedQuery
   expected: GCLIDParams
 }
 
