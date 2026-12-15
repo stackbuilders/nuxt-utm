@@ -12,6 +12,12 @@ export async function testCompatibility({ root, directory, tarball }) {
   const pnpmArguments = process.env.npm_execpath ? [process.env.npm_execpath] : []
   const { packageManager } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
   const fixture = join(directory, 'app')
+  const dependencies = { nuxt: version, 'nuxt-utm': `file:${tarball}`, vue: '^3.5.0' }
+  // Nuxt 5 makes vue-router and the Nitro server optional peer dependencies, so apps install them
+  if (version.includes('nightly@5') || /^\^?5\b/.test(version)) {
+    dependencies['vue-router'] = '^5.5.1'
+    dependencies.nitro = 'latest'
+  }
   cpSync(join(root, 'test/package-fixture/app'), fixture, { recursive: true })
   for (const entry of readdirSync(fixture, { recursive: true })) {
     if (entry.endsWith('.template'))
@@ -24,7 +30,7 @@ export async function testCompatibility({ root, directory, tarball }) {
       private: true,
       type: 'module',
       packageManager,
-      dependencies: { nuxt: version, 'nuxt-utm': `file:${tarball}`, vue: '^3.5.0' },
+      dependencies,
       devDependencies: { typescript: '~5.9.3', 'vue-tsc': '^3.3.8' },
     }),
   )
