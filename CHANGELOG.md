@@ -28,7 +28,7 @@
 
 ### ❤️ Contributors
 
-- Sadjow Leão <sadjow@gmail.com>
+- Sadjow Leão ([@sadjow](https://github.com/sadjow))
 
 ## v0.5.0
 
