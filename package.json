@@ -61,7 +61,7 @@
     "@nuxt/kit": "^3.17.2 || ^4.0.0"
   },
   "devDependencies": {
-    "@nuxt/cli": "^3.37.0",
+    "@nuxt/cli": "^4.1.1",
     "@nuxt/devtools": "^3.4.4",
     "@nuxt/eslint": "^1.11.0",
     "@nuxt/eslint-config": "^1.11.0",
@@ -75,8 +75,8 @@
     "eslint-config-prettier": "^10.1.5",
     "hookable": "^6.1.1",
     "nuxt": "^4.6.3",
-    "playwright": "1.65.1",
-    "playwright-core": "1.65.1",
+    "playwright": "1.65.2",
+    "playwright-core": "1.65.2",
     "prettier": "^3.5.3",
     "typescript": "~5.9.3",
     "vitest": "^5.0.0",
