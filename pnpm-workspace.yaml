@@ -6,7 +6,7 @@ overrides:
   'baseline-browser-mapping': '^2.11.0'
   'browserslist': '^4.28.7'
   'eslint-flat-config-utils': '3.0.2'
-  'node-forge': '^1.4.4'
+  'node-forge': '^1.5.0'
   'postcss-selector-parser': '^7.1.8'
   'vite': '^8.3.7'
   'tmp': '^0.2.4'
