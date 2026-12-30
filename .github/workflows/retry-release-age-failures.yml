@@ -2,7 +2,7 @@ name: Retry release-age failures
 
 # Dependabot proposes security fixes immediately, but pnpm rejects lockfile entries published
 # within minimumReleaseAge. Those PRs fail CI only until their packages age past the window,
-# so re-running the same commit later lets auto-merge finish without weakening the policy.
+# so re-running the same commit later turns CI green without weakening the policy.
 on:
   schedule:
     - cron: '23 */6 * * *'
