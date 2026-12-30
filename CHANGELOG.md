@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.6.0
+
+[compare changes](https://github.com/stackbuilders/nuxt-utm/compare/v0.5.1...v0.6.0)
+
+### ⚠️ Type changes
+
+- `utm:before-track` hooks now receive the module's own route and query types instead of the ones from `vue-router`, so they stay typed in Nuxt 5 apps that don't install `vue-router`. `context.route` no longer declares `matched` or `redirectedFrom`; a TypeScript hook that reads either one needs a cast. What the hook receives at runtime is unchanged ([#291](https://github.com/stackbuilders/nuxt-utm/pull/291))
+
+### 🚀 Enhancements
+
+- **types:** Export `TrackedRoute`, `TrackedQuery` and `TrackedQueryValue` ([#291](https://github.com/stackbuilders/nuxt-utm/pull/291))
+
+### 🩹 Fixes
+
+- **types:** Declare route types so apps without vue-router keep typed hooks ([#291](https://github.com/stackbuilders/nuxt-utm/pull/291))
+- **deps:** Update vulnerable vite, domutils, semver and postcss-selector-parser ([#292](https://github.com/stackbuilders/nuxt-utm/pull/292))
+- **deps:** Update node-forge to 1.5.0 ([#295](https://github.com/stackbuilders/nuxt-utm/pull/295))
+- **deps:** Update minimatch and tar to patched releases ([#296](https://github.com/stackbuilders/nuxt-utm/pull/296))
+
+### ✅ Tests
+
+- **compatibility:** Install vue-router and nitro for Nuxt 5 ([#290](https://github.com/stackbuilders/nuxt-utm/pull/290))
+
+### ❤️ Contributors
+
+- Sadjow Leão ([@sadjow](https://github.com/sadjow))
+
 ## v0.5.1
 
 [compare changes](https://github.com/stackbuilders/nuxt-utm/compare/v0.5.0...v0.5.1)
